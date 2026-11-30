@@ -7,6 +7,14 @@ function toggleMenu() {
 // Highlight active nav item
 document.addEventListener('DOMContentLoaded', function() {
   const path = window.location.pathname;
+  const airServicePath = '/aviadostavka-iz-gruzii-v-rossiyu/';
+  const serviceMenu = document.querySelector('header .dropdown-menu');
+  if (serviceMenu && serviceMenu.querySelector('a[href="/dostavka-v-evropu/"]') && !serviceMenu.querySelector('a[href="' + airServicePath + '"]')) {
+    const airServiceLink = document.createElement('a');
+    airServiceLink.href = airServicePath;
+    airServiceLink.textContent = 'Авиадоставка в Россию';
+    serviceMenu.prepend(airServiceLink);
+  }
   document.querySelectorAll('header a').forEach(a => {
     if (a.getAttribute('href') && a.getAttribute('href') !== '/' && path.startsWith(a.getAttribute('href'))) {
       a.style.color = '#1a237e';
