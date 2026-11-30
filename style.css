@@ -891,7 +891,7 @@ footer {
   margin: 32px 0;
   text-align: center;
 }
-.article-cta-block h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.article-cta-block h3 { font-size: 1.4rem; margin-bottom: 8px; color: white; }
 .article-cta-block p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
 .article-cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
 .article-cta-wa {
