@@ -72,7 +72,10 @@
     .hero-carousel__panel.is-active { visibility: visible; }
     .hero-carousel__heading { font-size: 52px; font-weight: 900; line-height: 1.1; margin-bottom: 22px; color: #0d1257; letter-spacing: -1px; }
     .hero-carousel__heading em { color: #b64b00; font-style: normal; }
-    .hero-carousel__panel .hero-btns { margin-bottom: 20px; }
+    .hero-carousel__actions { margin-bottom: 0; }
+    .hero-carousel__service { display: grid; align-items: center; min-height: 26px; margin: 4px 0 12px; }
+    .hero-carousel__service [hidden] { display: none; }
+    .hero-carousel__panels, .hero-split .hero-right { touch-action: pan-y pinch-zoom; }
     .hero-carousel__controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
     .hero-carousel__controls[hidden] { display: none; }
     /* Keep keyboard access without showing controls in the default layout. */
@@ -90,8 +93,8 @@
     .hero-split .hero-cards { right: 92px; }
     .hero-split .hcard { background: rgba(17, 26, 52, .54); }
     @media (prefers-reduced-motion: no-preference) {
-      .hero-carousel__panel.is-animated { animation: cr-hero-in 360ms ease-out; }
-      @keyframes cr-hero-in { from { opacity: .15; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+      .hero-carousel__panel.is-animated > *, .hero-carousel__photo.is-animated { animation: cr-hero-in 260ms ease-out; }
+      @keyframes cr-hero-in { from { opacity: .72; } to { opacity: 1; } }
     }
     @media (max-width: 900px) {
       .hero-carousel__heading { font-size: 38px; }
@@ -154,45 +157,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="hero-split" data-hero-carousel data-current="0" role="region" aria-roledescription="карусель" aria-label="Услуги Cargo Rapido">
   <div class="hero-left">
+    <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
     <div class="hero-carousel__panels" aria-live="off">
       <div class="hero-carousel__panel is-active" role="group" aria-roledescription="слайд" aria-label="1 из 4" data-photo="/hero-carousel-general.webp">
-        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h1>Грузоперевозки<br>из Грузии<br>в <em>Россию</em>, СНГ и Европу</h1>
         <p>Доставим ваш груз из Грузии в Россию, СНГ или Европу. Свой автопарк, склады в Тбилиси и Москве, таможня в штате. Расчёт за 5 минут.</p>
-        <div class="hero-btns">
-          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator"></i> Рассчитать</a>
-          <a href="https://wa.me/995568644615" target="_blank" class="btn-green"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-        </div>
       </div>
       <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="2 из 4" aria-hidden="true" inert data-photo="/hero-carousel-air.webp">
-        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h2 class="hero-carousel__heading">Авиадоставка<br>из Грузии<br>в <em>Россию</em></h2>
         <p>Организуем отправку грузов из Тбилиси на рейсах «Азимута». Маршрут и стоимость уточним по запросу.</p>
-        <div class="hero-btns">
-          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
-          <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-          <a href="/aviadostavka-iz-gruzii-v-rossiyu/" class="hero-carousel__details">Об авиадоставке</a>
-        </div>
       </div>
       <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="3 из 4" aria-hidden="true" inert data-photo="/hero-carousel-kazakhstan.webp">
-        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h2 class="hero-carousel__heading">Доставка грузов<br>из Грузии<br>в <em>Казахстан</em></h2>
         <p>Перевозим коммерческие грузы и личные вещи в Алматы, Астану и другие города. Рассчитаем стоимость по вашему маршруту.</p>
-        <div class="hero-btns">
-          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
-          <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-        </div>
       </div>
       <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="4 из 4" aria-hidden="true" inert data-photo="/hero-carousel-europe.webp">
-        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h2 class="hero-carousel__heading">Доставка грузов<br>из Грузии<br>в <em>Европу</em></h2>
         <p>Перевозим посылки, личные вещи и коммерческие грузы. Подберём авто- или авиадоставку под ваш маршрут.</p>
-        <div class="hero-btns">
-          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
-          <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-          <a href="/dostavka-v-evropu/" class="hero-carousel__details">О доставке в Европу</a>
-        </div>
       </div>
+    </div>
+    <div class="hero-btns hero-carousel__actions">
+      <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
+      <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    </div>
+    <div class="hero-carousel__service">
+      <a href="/aviadostavka-iz-gruzii-v-rossiyu/" class="hero-carousel__details" data-service-slide="1" hidden>Об авиадоставке</a>
+      <a href="/dostavka-v-evropu/" class="hero-carousel__details" data-service-slide="3" hidden>О доставке в Европу</a>
     </div>
     <div class="hero-carousel__controls" role="group" aria-label="Переключение услуг" hidden>
       <button type="button" class="hero-carousel__control" data-step="-1" aria-label="Предыдущий слайд">‹</button>
@@ -805,33 +795,58 @@ function toggleFaq(btn) {
   const controls = hero.querySelector('.hero-carousel__controls');
   const dots = [...hero.querySelectorAll('[data-slide]')];
   const toggle = hero.querySelector('[data-toggle]');
-  const photo = hero.querySelector('.hero-carousel__photo');
+  const details = [...hero.querySelectorAll('[data-service-slide]')];
+  let photo = hero.querySelector('.hero-carousel__photo');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const photoCache = new Map();
-  let index = 0, playing = !reduce.matches, hovering = false, timer, touch;
-  function preparePhoto(i) {
-    const url = panels[i].dataset.photo;
-    if (!photoCache.has(url)) {
-      const preloaded = new Image();
-      preloaded.onload = () => { if (panels[index].dataset.photo === url) photo.src = url; };
-      photoCache.set(url, preloaded);
-      preloaded.src = url;
+  const interval = 3000;
+  const cache = new Map();
+  let index = 0, playing = !reduce.matches, hovering = false, timer, touch, pending;
+
+  const wrap = i => (i + panels.length) % panels.length;
+  function preparePhoto(i, initialPhoto) {
+    const existing = cache.get(i);
+    if (existing && (!existing.retryAt || existing.retryAt > Date.now())) return existing.ready;
+    const img = initialPhoto || new Image();
+    if (!initialPhoto) {
+      img.className = 'hero-carousel__photo';
+      img.alt = '';
+      img.decoding = 'async';
     }
-    return photoCache.get(url);
+    const entry = { retryAt: 0 };
+    entry.ready = new Promise(resolve => {
+      let deadline;
+      let settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(deadline);
+        img.removeEventListener('load', onLoad);
+        img.removeEventListener('error', onError);
+        if (!ok) entry.retryAt = Date.now() + 15000;
+        resolve(ok ? img : null);
+      }
+      function onLoad() {
+        if (!img.naturalWidth) { finish(false); return; }
+        if (typeof img.decode === 'function') img.decode().then(() => finish(true), onError);
+        else finish(true);
+      }
+      function onError() { finish(false); }
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', onError);
+      deadline = setTimeout(onError, 7000);
+      if (!initialPhoto) img.src = panels[i].dataset.photo;
+      else if (img.complete) onLoad();
+    });
+    cache.set(i, entry);
+    return entry.ready;
   }
-  function renderPhoto() {
-    const url = panels[index].dataset.photo;
-    if (index === 0) photo.src = url;
-    else {
-      const current = preparePhoto(index);
-      if (current.complete && current.naturalWidth) photo.src = url;
-    }
-    if ((index + 1) % panels.length) preparePhoto((index + 1) % panels.length);
-  }
-  function draw(next) {
-    next = (next + panels.length) % panels.length;
-    if (next === index) return;
+
+  function commit(next, nextPhoto) {
     panels[index].classList.remove('is-active', 'is-animated');
+    photo.classList.remove('is-animated');
+    photo.replaceWith(nextPhoto);
+    photo = nextPhoto;
+    photo.classList.add('is-animated');
     panels[index].setAttribute('aria-hidden', 'true');
     panels[index].inert = true;
     dots[index].removeAttribute('aria-current');
@@ -841,51 +856,90 @@ function toggleFaq(btn) {
     panels[index].removeAttribute('aria-hidden');
     panels[index].classList.add('is-active', 'is-animated');
     dots[index].setAttribute('aria-current', 'true');
-    renderPhoto();
+    details.forEach(link => { link.hidden = Number(link.dataset.serviceSlide) !== index; });
+    preparePhoto(wrap(index + 1));
   }
+
   function schedule() {
     clearTimeout(timer);
-    if (playing && !hovering && !document.hidden) timer = setTimeout(() => {
-      draw(index + 1);
-      schedule();
-    }, 3000);
+    if (playing && !hovering && !document.hidden && !pending && !touch) {
+      timer = setTimeout(() => show(index + 1, true), interval);
+    }
   }
+
+  async function show(requested, automatic = false) {
+    clearTimeout(timer);
+    const job = { automatic, target: wrap(requested) };
+    pending = job;
+    try {
+      for (let offset = 0; offset < (automatic ? panels.length - 1 : 1); offset++) {
+        const next = wrap(job.target + offset);
+        if (next === index) break;
+        const ready = await preparePhoto(next);
+        if (pending !== job) return;
+        if (ready) { commit(next, ready); break; }
+      }
+    } finally {
+      if (pending === job) {
+        pending = null;
+        schedule();
+      }
+    }
+  }
+
+  function cancelAutomatic() {
+    if (pending?.automatic) pending = null;
+    clearTimeout(timer);
+  }
+
   function setPlaying(on) {
     playing = on;
+    if (!on) cancelAutomatic();
     toggle.textContent = on ? 'Пауза' : 'Запустить';
     toggle.setAttribute('aria-label', on ? 'Остановить автоматическую смену слайдов' : 'Запустить автоматическую смену слайдов');
     deck.setAttribute('aria-live', on ? 'off' : 'polite');
     schedule();
   }
+
   controls.addEventListener('click', e => {
     const button = e.target.closest('button');
     if (!button) return;
     if (button === toggle) { setPlaying(!playing); return; }
     setPlaying(false);
-    draw(button.dataset.slide === undefined ? index + Number(button.dataset.step) : Number(button.dataset.slide));
+    show(button.dataset.slide === undefined ? index + Number(button.dataset.step) : Number(button.dataset.slide));
   });
   hero.addEventListener('focusin', e => {
     if (e.target !== toggle && playing) setPlaying(false);
   });
-  hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
-  hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; schedule(); } });
-  deck.addEventListener('touchstart', e => {
-    touch = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null;
+  hero.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') { hovering = true; cancelAutomatic(); }
+  });
+  hero.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse') { hovering = false; schedule(); }
+  });
+  hero.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || e.target.closest('a, button')) {
+      if (touch) { touch = null; schedule(); }
+      return;
+    }
+    touch = [e.touches[0].clientX, e.touches[0].clientY];
+    cancelAutomatic();
   }, {passive: true});
-  deck.addEventListener('touchcancel', () => { touch = null; }, {passive: true});
-  deck.addEventListener('touchend', e => {
+  hero.addEventListener('touchcancel', () => { touch = null; schedule(); }, {passive: true});
+  hero.addEventListener('touchend', e => {
     if (!touch || !e.changedTouches.length) return;
     const x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
     touch = null;
-    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) {
-      setPlaying(false);
-      draw(index + (x < 0 ? 1 : -1));
-    }
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) show((pending?.target ?? index) + (x < 0 ? 1 : -1));
+    else schedule();
   }, {passive: true});
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAutomatic();
+    else schedule();
+  });
   reduce.addEventListener('change', e => { if (e.matches) setPlaying(false); });
-  if (photo.complete) preparePhoto(1);
-  else photo.addEventListener('load', () => preparePhoto(1), {once: true});
+  preparePhoto(0, photo);
+  preparePhoto(1);
   controls.hidden = false;
   setPlaying(!reduce.matches);
 })();
