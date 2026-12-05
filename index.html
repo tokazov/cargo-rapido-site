@@ -85,15 +85,20 @@
     .hero-carousel__control:focus-visible { outline: 2px solid #1a237e; outline-offset: 2px; }
     .hero-carousel__control[aria-current="true"] { background: #1a237e; border-color: #1a237e; color: #fff; }
     .hero-carousel__toggle { padding: 0 12px; }
-    .hero-split[data-current="0"] .hero-carousel__photo--alternate, .hero-split:not([data-current="0"]) .hero-cards { display: none; }
-    .hero-carousel__photo--alternate { position: absolute; inset: 0; }
+    .hero-carousel__details { align-self: center; color: #1a237e; font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
+    .hero-split .hero-carousel__photo { object-position: 42% center; }
+    .hero-split .hero-cards { right: 92px; }
+    .hero-split .hcard { background: rgba(17, 26, 52, .54); }
     @media (prefers-reduced-motion: no-preference) {
       .hero-carousel__panel.is-animated { animation: cr-hero-in 360ms ease-out; }
       @keyframes cr-hero-in { from { opacity: .15; transform: translateY(5px); } to { opacity: 1; transform: none; } }
     }
     @media (max-width: 900px) {
       .hero-carousel__heading { font-size: 38px; }
-      .hero-split .hero-left { padding-top: 38px; padding-bottom: 38px; }
+      .hero-split { min-height: auto; }
+      .hero-split .hero-left { padding-top: 38px; padding-bottom: 32px; }
+      .hero-split .hero-right { display: block; height: clamp(180px, 55vw, 380px); }
+      .hero-split .hero-carousel__photo { object-position: center 52%; }
     }
     @media (max-width: 480px) {
       .hero-split .hero-left { padding-left: 18px; padding-right: 18px; }
@@ -150,7 +155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="hero-split" data-hero-carousel data-current="0" role="region" aria-roledescription="карусель" aria-label="Услуги Cargo Rapido">
   <div class="hero-left">
     <div class="hero-carousel__panels" aria-live="off">
-      <div class="hero-carousel__panel is-active" role="group" aria-roledescription="слайд" aria-label="1 из 4">
+      <div class="hero-carousel__panel is-active" role="group" aria-roledescription="слайд" aria-label="1 из 4" data-photo="/hero-carousel-general.webp">
         <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h1>Грузоперевозки<br>из Грузии<br>в <em>Россию</em>, СНГ и Европу</h1>
         <p>Доставим ваш груз из Грузии в Россию, СНГ или Европу. Свой автопарк, склады в Тбилиси и Москве, таможня в штате. Расчёт за 5 минут.</p>
@@ -159,31 +164,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="https://wa.me/995568644615" target="_blank" class="btn-green"><i class="fab fa-whatsapp"></i> WhatsApp</a>
         </div>
       </div>
-      <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="2 из 4" aria-hidden="true" inert data-photo="/svc-airfreight.jpg">
-        <div class="hero-tag">Грузия → Россия · Авиа</div>
+      <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="2 из 4" aria-hidden="true" inert data-photo="/hero-carousel-air.webp">
+        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h2 class="hero-carousel__heading">Авиадоставка<br>из Грузии<br>в <em>Россию</em></h2>
         <p>Организуем отправку грузов из Тбилиси на рейсах «Азимута». Маршрут и стоимость уточним по запросу.</p>
         <div class="hero-btns">
-          <a href="/aviadostavka-iz-gruzii-v-rossiyu/" class="btn-dark">Об авиадоставке</a>
+          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
           <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a href="/aviadostavka-iz-gruzii-v-rossiyu/" class="hero-carousel__details">Об авиадоставке</a>
         </div>
       </div>
-      <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="3 из 4" aria-hidden="true" inert data-photo="/photo2-truck-modern.jpg">
-        <div class="hero-tag">Грузия → Казахстан · Авто</div>
+      <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="3 из 4" aria-hidden="true" inert data-photo="/hero-carousel-kazakhstan.webp">
+        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h2 class="hero-carousel__heading">Доставка грузов<br>из Грузии<br>в <em>Казахстан</em></h2>
         <p>Перевозим коммерческие грузы и личные вещи в Алматы, Астану и другие города. Рассчитаем стоимость по вашему маршруту.</p>
         <div class="hero-btns">
-          <a href="#form-section" class="btn-dark">Рассчитать</a>
+          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
           <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
         </div>
       </div>
-      <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="4 из 4" aria-hidden="true" inert data-photo="/europe-delivery.jpg">
-        <div class="hero-tag">Грузия → Европа · Авто и авиа</div>
+      <div class="hero-carousel__panel" role="group" aria-roledescription="слайд" aria-label="4 из 4" aria-hidden="true" inert data-photo="/hero-carousel-europe.webp">
+        <div class="hero-tag">🌍 Грузия · Россия · СНГ · Европа</div>
         <h2 class="hero-carousel__heading">Доставка грузов<br>из Грузии<br>в <em>Европу</em></h2>
         <p>Перевозим посылки, личные вещи и коммерческие грузы. Подберём авто- или авиадоставку под ваш маршрут.</p>
         <div class="hero-btns">
-          <a href="/dostavka-v-evropu/" class="btn-dark">О доставке в Европу</a>
+          <a href="#form-section" class="btn-dark"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать</a>
           <a href="https://wa.me/995568644615" target="_blank" rel="noopener" class="btn-green"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a href="/dostavka-v-evropu/" class="hero-carousel__details">О доставке в Европу</a>
         </div>
       </div>
     </div>
@@ -204,8 +211,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <div class="hero-right">
-    <img src="/hero-main.jpg" alt="Cargo Rapido — грузоперевозки из Грузии">
-    <img class="hero-carousel__photo--alternate" alt="" hidden>
+    <img class="hero-carousel__photo" src="/hero-carousel-general.webp" alt="" fetchpriority="high" decoding="async">
     <div class="hero-overlay"></div>
     <div class="hero-cards">
       <div class="hcard">
@@ -799,22 +805,28 @@ function toggleFaq(btn) {
   const controls = hero.querySelector('.hero-carousel__controls');
   const dots = [...hero.querySelectorAll('[data-slide]')];
   const toggle = hero.querySelector('[data-toggle]');
-  const photo = hero.querySelector('.hero-carousel__photo--alternate');
+  const photo = hero.querySelector('.hero-carousel__photo');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 901px)');
+  const photoCache = new Map();
   let index = 0, playing = !reduce.matches, hovering = false, timer, touch;
+  function preparePhoto(i) {
+    const url = panels[i].dataset.photo;
+    if (!photoCache.has(url)) {
+      const preloaded = new Image();
+      preloaded.onload = () => { if (panels[index].dataset.photo === url) photo.src = url; };
+      photoCache.set(url, preloaded);
+      preloaded.src = url;
+    }
+    return photoCache.get(url);
+  }
   function renderPhoto() {
-    const url = desktop.matches && panels[index].dataset.photo;
-    photo.hidden = true;
-    if (!url) return;
-    const next = new Image();
-    next.onload = () => {
-      if (desktop.matches && panels[index].dataset.photo === url) {
-        photo.src = url;
-        photo.hidden = false;
-      }
-    };
-    next.src = url;
+    const url = panels[index].dataset.photo;
+    if (index === 0) photo.src = url;
+    else {
+      const current = preparePhoto(index);
+      if (current.complete && current.naturalWidth) photo.src = url;
+    }
+    if ((index + 1) % panels.length) preparePhoto((index + 1) % panels.length);
   }
   function draw(next) {
     next = (next + panels.length) % panels.length;
@@ -872,7 +884,8 @@ function toggleFaq(btn) {
   }, {passive: true});
   document.addEventListener('visibilitychange', schedule);
   reduce.addEventListener('change', e => { if (e.matches) setPlaying(false); });
-  desktop.addEventListener('change', renderPhoto);
+  if (photo.complete) preparePhoto(1);
+  else photo.addEventListener('load', () => preparePhoto(1), {once: true});
   controls.hidden = false;
   setPlaying(!reduce.matches);
 })();
