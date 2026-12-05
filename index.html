@@ -75,6 +75,11 @@
     .hero-carousel__panel .hero-btns { margin-bottom: 20px; }
     .hero-carousel__controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
     .hero-carousel__controls[hidden] { display: none; }
+    /* Keep keyboard access without showing controls in the default layout. */
+    .hero-carousel__controls:not(:focus-within) {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
     .hero-carousel__control { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #c9cdef; border-radius: 11px; min-width: 44px; min-height: 44px; padding: 0 10px; background: #fff; color: #1a237e; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
     .hero-carousel__control:hover { background: #e2e5ff; }
     .hero-carousel__control:focus-visible { outline: 2px solid #1a237e; outline-offset: 2px; }
@@ -831,7 +836,7 @@ function toggleFaq(btn) {
     if (playing && !hovering && !document.hidden) timer = setTimeout(() => {
       draw(index + 1);
       schedule();
-    }, 5800);
+    }, 3000);
   }
   function setPlaying(on) {
     playing = on;
