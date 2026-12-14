@@ -6,7 +6,7 @@ const fields = `<!doctype html>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'">
   <title>Заявка на перевозку</title>
-  <link rel="stylesheet" href="/natalia-widget.css">
+  <link rel="stylesheet" href="/natalia-widget.css?v=3">
 </head>
 <body class="ym-hide-content">
   <form method="dialog" autocomplete="off" novalidate>
@@ -97,7 +97,7 @@ export function createWidget(launcher) {
         <div id="nat-title">Написать Наталье</div>
         <p id="nat-hint">Ответит по телефону</p>
       </div>
-      <svg class="nat-flight" viewBox="0 0 156 84" fill="none" aria-hidden="true">
+      <svg class="nat-flight" width="119" viewBox="0 0 156 84" fill="none" aria-hidden="true">
         <path d="M2 85C25 63 74 83 83 57C90 36 57 42 65 56C72 69 103 61 120 33" stroke="#dae4ff" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
         <path transform="translate(125 26) rotate(33)" fill="#ff9b4b" d="M-1.9-10Q0-16 1.9-10L2.6-3 13 3.5v2.9L2.1 3.8l-.8 6 3.4 2.4v1.9L0 13l-4.7 1.1v-1.9l3.4-2.4-.8-6L-13 6.4V3.5L-2.6-3Z"/>
       </svg>

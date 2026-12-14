@@ -82,7 +82,22 @@ function initWhatsAppWidget() {
   initNataliaWidget();
 }
 
-function initNataliaWidget() {
+function initNataliaWidget(retried = false) {
+  if (document.getElementById('natalia-launcher')) return;
+  // Some returning visitors have the pre-widget site stylesheet in cache.
+  // Never put an unstyled modal over the page. Retry once in the same cascade order.
+  if (getComputedStyle(document.documentElement).getPropertyValue('--nat-shell').trim() !== '3') {
+    if (retried) return;
+    const css = document.querySelector('link[rel="stylesheet"][href^="/style.css"]');
+    const fresh = document.createElement('link');
+    fresh.rel = 'stylesheet';
+    fresh.href = '/style.css?v=nat-3-retry';
+    // An optional font @import can fail even when the widget rules were applied.
+    fresh.onload = fresh.onerror = () => initNataliaWidget(true);
+    if (css) css.after(fresh);
+    else document.head.appendChild(fresh);
+    return;
+  }
   const photo = '/natalia-ai-avatar.jpg';
   const launcher = document.createElement('button');
   launcher.type = 'button';
@@ -94,7 +109,7 @@ function initNataliaWidget() {
   if (photo) {
     const img = new Image();
     img.alt = '';
-    img.width = img.height = 240;
+    img.width = img.height = 48;
     img.decoding = 'async';
     img.onload = () => {
       launcher.firstElementChild.replaceChildren(img);
@@ -142,7 +157,7 @@ function initNataliaWidget() {
     launcher.setAttribute('aria-busy', 'true');
     try {
       if (!open) {
-        const { createWidget } = await import('/natalia-widget.js?v=2');
+        const { createWidget } = await import('/natalia-widget.js?v=3');
         // A slow download must not interrupt a visitor who has moved on to the form.
         if (!requested && !atStart()) return;
         open = createWidget(launcher);
