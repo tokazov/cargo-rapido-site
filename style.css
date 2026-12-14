@@ -1463,3 +1463,58 @@ body:has(> [data-hero-carousel]) .wa-bubble-close {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Multimodal service navigation and long Russian titles in the catalogues. */
+@media (min-width: 901px) {
+  .dropdown-menu:has(a[href="/multimodalnye-perevozki/"]) {
+    top: 100%;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+  .dropdown:focus-within .dropdown-menu:has(a[href="/multimodalnye-perevozki/"]) { display: block; }
+}
+@media (max-width: 900px) {
+  .header-nav.open .dropdown:has(a[href="/multimodalnye-perevozki/"]) { text-align: center; }
+  .header-nav.open .dropdown-menu:has(a[href="/multimodalnye-perevozki/"]) {
+    display: block !important;
+    position: static;
+    min-width: 0;
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .header-nav.open .dropdown-menu:has(a[href="/multimodalnye-perevozki/"]) a:not([href="/multimodalnye-perevozki/"]) { display: none; }
+  .header-nav.open .dropdown-menu a[href="/multimodalnye-perevozki/"] { padding: 12px 4px; }
+  .header-nav.open:has(a[href="/multimodalnye-perevozki/"]) {
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+  }
+}
+.svc[href="/multimodalnye-perevozki/"] h3 { overflow-wrap: anywhere; }
+.blog-card:has(.multimodal-title) .blog-card-link-wrap { height: 100%; display: flex; flex-direction: column; }
+.blog-card:has(.multimodal-title) .blog-card-body { padding: 20px 0 0; display: flex; flex: 1; flex-direction: column; }
+.blog-card:has(.multimodal-title) .blog-card-link { margin-top: auto; }
+.blog-card .multimodal-title {
+  color: #0d1257;
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.32;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 961px) {
+  [data-hero-carousel] ~ .section .svc-grid > .svc[href="/multimodalnye-perevozki/"]:last-child:nth-child(3n+1) { grid-column: 2; }
+}
+/* Leave the reading area free of fixed buttons on narrow screens. */
+@media (max-width: 900px) {
+  body:has(.multi-hero, .route-cta, .multimodal-title, .page-hero ~ .section .svc[href="/multimodalnye-perevozki/"]) {
+    & .wa-buttons { position: fixed; top: 16px; right: 68px; flex-direction: row; gap: 8px; }
+    & .wa-btn { width: 44px; height: 44px; background: var(--link-bg); box-shadow: none; transform: none; }
+    & .wa-btn-tg { --link-bg: #e7f6ff; --link-icon: #087db6; }
+    & .wa-btn-wa { --link-bg: #e0f8ee; --link-icon: #087e50; }
+    & .wa-btn-call { --link-bg: #fff0e6; --link-icon: #db5b00; }
+    & .wa-btn svg { width: 22px; height: 22px; fill: var(--link-icon); }
+    & .wa-bubble { width: min(320px, 100vw - 48px); max-width: none; bottom: 0; right: 0; }
+    & #cookie-banner.visible ~ #wa-widget .wa-bubble { bottom: 148px; }
+  }
+}

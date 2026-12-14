@@ -243,6 +243,7 @@ def build_post_html(title: str, description: str, slug: str, content_html: str,
       <a href="/nashi-uslugi/">Услуги ▾</a>
       <div class="dropdown-menu">
         <a href="/perevozka-kommercheskih-gruzov/">Коммерческие грузы</a>
+        <a href="/multimodalnye-perevozki/">Мультимодальные перевозки</a>
         <a href="/perevozka-lichnyh-veshchej/">Личные вещи</a>
         <a href="/dostavka-v-evropu/">Доставка в Европу</a>
         <a href="/dostavka-posylok-pisem-i-dokumentov-po-vsemu-miru/">Посылки и документы</a>
@@ -482,7 +483,6 @@ def update_blog_index(title: str, description: str, slug: str, image: str = 'tru
     index = index_path.read_text()
 
     # Формат карточки совпадает с существующими article.blog-card на сайте
-    date_ru = datetime.now().strftime('%-d %B %Y').upper()
     card = f'''    <article class="blog-card">
       <a href="/poleznaya-informaciya/post/{slug}/" class="blog-card-link-wrap">
         <div class="blog-card-img" style="background-image:url('/{image}')"></div>
@@ -503,6 +503,7 @@ def update_blog_index(title: str, description: str, slug: str, image: str = 'tru
 # ─── LINK VALIDATOR ───────────────────────────────────────────────────────────
 # Все реально существующие страницы сайта
 VALID_PATHS = {
+    '/multimodalnye-perevozki/',
     '/', '/about/', '/nashi-uslugi/', '/kontakty/', '/poleznaya-informaciya/',
     '/politika-konfidencialnosti/', '/usloviya-okazaniya-uslug/', '/sitemap.xml',
     '/perevozka-kommercheskih-gruzov/', '/perevozka-lichnyh-veshchej/',
