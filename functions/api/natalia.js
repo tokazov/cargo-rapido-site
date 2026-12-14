@@ -75,10 +75,12 @@ async function notify(env, data) {
   try {
     // Plain text only. No parse_mode, redirects, user-provided URLs or automatic retries.
     const res = await fetch('https://api.telegram.org/bot' + env.BOT_TOKEN + '/sendMessage', {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+      // Workers supports manual/follow only. Never forward the payload to a redirect.
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: env.CHAT_ID, text, disable_web_page_preview: true })
     });
+    if (res.status >= 300 && res.status < 400) return { state: 'unknown' };
     const body = await res.json();
     if (res.ok && body.ok === true && Number.isSafeInteger(body.result?.message_id)) {
       return { state: 'sent', messageId: body.result.message_id };
@@ -95,7 +97,7 @@ async function notify(env, data) {
 function previous(row, data, fingerprint) {
   if (!row || row.fingerprint !== fingerprint) return reply(409, 'id_conflict');
   if (row.state === 'sent') return reply(200, null, row.number, data.id);
-  if (row.state === 'rejected') return reply(502, 'telegram_rejected', row.number);
+  if (row.state === 'rejected') return reply(424, 'telegram_rejected', row.number);
   return reply(409, row.state === 'sending' ? 'in_progress' : 'unconfirmed', row.number);
 }
 
@@ -106,7 +108,8 @@ async function deliver(db, env, data) {
   ).bind(result.state, result.messageId ?? null, Date.now(), data.id).run();
   if (saved.meta.changes !== 1) return reply(503, 'unconfirmed', data.number);
   if (result.state === 'sent') return reply(200, null, data.number, data.id);
-  return reply(502, result.state === 'rejected' ? 'telegram_rejected' : 'unconfirmed', data.number);
+  // Keep the ticket and retry instructions in JSON instead of an edge-generated 502 page.
+  return reply(424, result.state === 'rejected' ? 'telegram_rejected' : 'unconfirmed', data.number);
 }
 
 // Readiness probe for releases. No application is submitted and no data is read.
