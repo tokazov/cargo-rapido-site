@@ -763,35 +763,6 @@ footer {
 .wa-btn-tg { background: #0088cc; }
 .wa-btn-wa { background: #25D366; }
 .wa-btn-call { background: #ff6f00; }
-.wa-bubble {
-  position: absolute;
-  bottom: 196px;
-  right: 66px;
-  background: white;
-  border-radius: 12px 12px 0 12px;
-  padding: 14px 16px;
-  max-width: 240px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.8);
-  transform-origin: bottom right;
-  transition: all 0.3s ease;
-}
-.wa-bubble.visible { opacity: 1; pointer-events: all; transform: scale(1); }
-.wa-bubble-avatar { font-size: 24px; margin-bottom: 6px; }
-.wa-bubble-text { font-size: 13px; color: #333; line-height: 1.5; }
-.wa-bubble-close {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  background: none;
-  border: none;
-  font-size: 16px;
-  cursor: pointer;
-  color: #aaa;
-}
-
 /* ===== FAQ ===== */
 .faq-list { max-width: 800px; margin: 0 auto; }
 .faq-item { border-bottom: 1px solid #f0f0f8; }
@@ -1206,15 +1177,6 @@ body:has(> [data-hero-carousel]) .wa-btn {
   border: 1px solid rgb(255 255 255 / 50%);
 }
 body:has(> [data-hero-carousel]) .wa-btn svg { width: 23px; height: 23px; }
-body:has(> [data-hero-carousel]) .wa-bubble {
-  bottom: 0;
-  right: 62px;
-  width: 240px;
-  padding-right: 36px;
-}
-body:has(> [data-hero-carousel]) .wa-bubble-close {
-  width: 44px; height: 44px; top: 0; right: 0; font-size: 21px; color: #495376;
-}
 @media (min-width: 901px) {
   body:has(> [data-hero-carousel]) #cookie-banner { padding-bottom: 8px; }
   body:has(> [data-hero-carousel]) .cookie-banner-inner { padding-block: 9px; }
@@ -1272,20 +1234,6 @@ body:has(> [data-hero-carousel]) .wa-bubble-close {
   body:has(> [data-hero-carousel]) .wa-btn-call { --button-bg: #fff0e6; --glyph: #db5b00; }
   body:has(> [data-hero-carousel]) .wa-btn svg { fill: var(--glyph); }
   body:has(> [data-hero-carousel]) .wa-btn-call svg { width: 20px; height: 20px; }
-  body:has(> [data-hero-carousel]) .wa-bubble {
-    position: fixed;
-    inset: auto 12px max(12px, env(safe-area-inset-bottom)) auto;
-    max-width: calc(100% - 24px);
-    width: 374px;
-    display: flex;
-    align-items: center;
-    padding: 10px 40px 10px 12px;
-    gap: 10px;
-    border-radius: 14px;
-  }
-  body:has(> [data-hero-carousel]) .wa-bubble-avatar { margin: 0; }
-  body:has(> [data-hero-carousel]) .wa-bubble-text { line-height: 1.3; }
-  body:has(> [data-hero-carousel]) #cookie-banner.visible ~ #wa-widget .wa-bubble { bottom: 119px; }
   body:has(> [data-hero-carousel]) #cookie-banner { padding: 0 10px 10px; }
   body:has(> [data-hero-carousel]) .cookie-banner-inner { padding: 10px 14px; gap: 8px; }
   body:has(> [data-hero-carousel]) .cookie-banner-inner p { font-size: 12px; line-height: 1.35; }
@@ -1514,7 +1462,223 @@ body:has(> [data-hero-carousel]) .wa-bubble-close {
     & .wa-btn-wa { --link-bg: #e0f8ee; --link-icon: #087e50; }
     & .wa-btn-call { --link-bg: #fff0e6; --link-icon: #db5b00; }
     & .wa-btn svg { width: 22px; height: 22px; fill: var(--link-icon); }
-    & .wa-bubble { width: min(320px, 100vw - 48px); max-width: none; bottom: 0; right: 0; }
-    & #cookie-banner.visible ~ #wa-widget .wa-bubble { bottom: 148px; }
   }
 }
+
+/* Natalia contact widget. Independent of the existing three contact buttons. */
+#natalia-launcher, #nat-panel {
+  --nat-type: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --nat-ink: #0f225c;
+  --nat-blue: #1d369a;
+  font-family: var(--nat-type);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+#natalia-launcher {
+  position: fixed;
+  z-index: 9997;
+  right: 96px;
+  bottom: max(20px, calc(var(--banner, 0px) + 8px), env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 6px 18px 6px 7px;
+  border: 1px solid #ffffff8c;
+  border-radius: 40px;
+  background: linear-gradient(115deg, #14275f, #203c9c);
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.18px;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 3px 6px #03133b14, 0 8px 25px #06164436;
+  transition: box-shadow .2s, translate .2s;
+}
+@media (hover: hover) {
+  #natalia-launcher:hover { translate: 0 -2px; box-shadow: 0 9px 26px #05164250; }
+}
+#natalia-launcher:active { translate: 0 1px; }
+#natalia-launcher:focus-visible, #nat-close:focus-visible {
+  outline: 3px solid #ffa457;
+  outline-offset: 2px;
+}
+#natalia-launcher[aria-expanded=true] { opacity: 0; pointer-events: none; }
+body:has(> [data-hero-carousel]) #natalia-launcher { right: 22px; }
+#natalia-launcher .nat-avatar, #nat-panel .nat-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #ffe4c4, #ffac60);
+  color: #582804;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+}
+.nat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+#nat-panel {
+  --room: 100dvh;
+  --gap: 24px;
+  --size: min(var(--ideal, 642px), var(--room) - 2 * var(--gap));
+  position: fixed;
+  inset: auto var(--gap) auto auto;
+  top: calc(var(--offset, 0px) + var(--room) - var(--gap) - var(--size));
+  margin: 0;
+  padding: 0;
+  width: min(436px, 100vw - 2 * var(--gap));
+  height: var(--size);
+  max-height: none;
+  max-width: none;
+  border: none;
+  border-radius: 26px;
+  color: var(--nat-ink);
+  background: white;
+  box-shadow: 0 2px 8px #0614330d, 0 20px 75px #07163445;
+  overflow: hidden;
+}
+#nat-panel[open] { display: flex; flex-direction: column; }
+#nat-panel::backdrop {
+  background: rgb(7 19 54 / 35%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+html:has(#nat-panel[open]) { overflow: hidden; }
+#nat-panel .nat-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 15px 27px 26px;
+  color: white;
+  background: radial-gradient(ellipse at 98% 110%, #305fd3, transparent 69%),
+              linear-gradient(115deg, #0b1e55, #1b3692);
+}
+#nat-panel .nat-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(ellipse 152px 98px at 102% -24%,
+    transparent 0 10px, #a1ddff20 11px, transparent 12px 14px);
+  mask-image: linear-gradient(90deg, transparent 40%, #000);
+}
+#nat-panel .nat-flight {
+  position: absolute;
+  width: 136px;
+  right: 43px;
+  bottom: -2px;
+  z-index: -1;
+  pointer-events: none;
+}
+#nat-panel .nat-avatar {
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 650;
+  box-shadow: 0 0 0 4px #ffffff1c, inset 0 0 0 1px #fff6;
+}
+#nat-panel .nat-profile { position: relative; flex: none; }
+#nat-avatar-label {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  translate: -50% 0;
+  padding: 2px 5px;
+  color: #edf4ff;
+  background: #10225d;
+  border: 1px solid #ffffff42;
+  border-radius: 7px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.nat-profile:has(img) #nat-avatar-label { display: block; }
+#nat-panel .nat-profile:has(img) { margin-top: -6px; margin-bottom: 6px; }
+#nat-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.65px;
+}
+#nat-hint {
+  margin: 5px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #e0ebff;
+}
+#nat-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff1c 0 16px, transparent 17px);
+  color: #fff;
+  cursor: pointer;
+}
+#nat-close:focus-visible { outline: 2px solid #ffb364; outline-offset: -4px; }
+#nat-close:hover { background: radial-gradient(circle, #ffffff3d 0 16px, transparent 17px); }
+#nat-panel iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
+#nat-panel.nat-sent { --size: min(326px, var(--room) - 2 * var(--gap)); }
+@media (prefers-reduced-motion: no-preference) {
+  #nat-panel[open] { animation: nat-enter .22s cubic-bezier(.18,.72,.28,1); }
+  #nat-panel[open]::backdrop { animation: nat-dim .2s ease-out; }
+  @keyframes nat-enter { from { opacity: .4; translate: 0 18px; } }
+  @keyframes nat-dim { from { opacity: 0; } }
+}
+@media (max-width: 900px) {
+  body:has(> [data-hero-carousel], .multi-hero, .route-cta, .multimodal-title,
+    .page-hero ~ .section .svc[href="/multimodalnye-perevozki/"]) #natalia-launcher { right: 12px; }
+  #natalia-launcher {
+    right: 88px;
+    bottom: max(12px, calc(var(--banner, 0px) + 5px), env(safe-area-inset-bottom));
+    min-height: 50px;
+    max-width: calc(100% - 92px);
+    padding: 5px 15px 5px 6px;
+    font-size: 14px;
+  }
+  body:has(#main-nav.open, input:focus, textarea:focus, select:focus) #natalia-launcher { visibility: hidden; }
+  #natalia-launcher.nat-over-photo {
+    bottom: max(12px, calc(100dvh - var(--photo-end, 100dvh) + 14px), calc(var(--banner, 0px) + 8px));
+  }
+}
+@media (min-width: 901px) and (min-height: 645px) {
+  #natalia-launcher.nat-over-photo { top: 100px; bottom: auto; }
+}
+@media (max-width: 520px) {
+  #nat-panel { --gap: 0px; width: 100%; border-radius: 26px 26px 0 0; }
+  #nat-panel .nat-head { padding: 23px 50px 25px 22px; gap: 14px; }
+  #nat-panel .nat-avatar { width: 48px; height: 48px; font-size: 22px; }
+  #nat-panel .nat-flight { width: 119px; right: 40px; }
+  #nat-title { font-size: 21px; }
+  #nat-hint { font-size: 13px; }
+}
+@media (max-width: 370px) {
+  #nat-panel .nat-head { padding: 21px 44px 23px 17px; gap: 11px; }
+  #nat-panel .nat-avatar { width: 42px; height: 42px; font-size: 20px; }
+  #nat-title { font-size: 18px; }
+  #nat-panel .nat-flight { width: 90px; right: 35px; }
+  #nat-hint { font-size: 12px; }
+  #nat-close { top: 6px; right: 6px; }
+}
+#nat-panel.nat-short { --gap: 0px; border-radius: 14px 14px 0 0; }
+#nat-panel.nat-short .nat-head { padding: 12px 52px 12px 18px; }
+#nat-panel.nat-short #nat-title { font-size: 18px; }
+#nat-panel.nat-short #nat-close { top: 1px; right: 5px; }
+#nat-panel.nat-short :is(#nat-hint, .nat-profile, .nat-flight) { display: none; }

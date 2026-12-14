@@ -61,14 +61,10 @@ function acceptCookies() {
 
 // ===== WHATSAPP + TELEGRAM WIDGET (3 round buttons) =====
 function initWhatsAppWidget() {
+  if (document.getElementById('wa-widget')) return;
   const widget = document.createElement('div');
   widget.id = 'wa-widget';
   widget.innerHTML = `
-    <div class="wa-bubble" id="wa-bubble">
-      <div class="wa-bubble-avatar">👩</div>
-      <div class="wa-bubble-text">Здравствуйте! Готова рассчитать стоимость доставки 😊<span style="display:block;font-size:12px;color:#888;margin-top:4px;">— Наталья</span></div>
-      <button class="wa-bubble-close" onclick="closeBubble()">×</button>
-    </div>
     <div class="wa-buttons">
       <a href="https://t.me/CARGORAPIDO" target="_blank" class="wa-btn wa-btn-tg" aria-label="Telegram">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -83,21 +79,78 @@ function initWhatsAppWidget() {
   `;
   document.body.appendChild(widget);
 
-  // Show bubble after 30 seconds if not shown this session
-  if (!sessionStorage.getItem('wa_bubble_shown')) {
-    setTimeout(() => {
-      const bubble = document.getElementById('wa-bubble');
-      if (bubble) {
-        bubble.classList.add('visible');
-        sessionStorage.setItem('wa_bubble_shown', '1');
-      }
-    }, 30000);
-  }
+  initNataliaWidget();
 }
 
-function closeBubble() {
-  const bubble = document.getElementById('wa-bubble');
-  if (bubble) bubble.classList.remove('visible');
+function initNataliaWidget() {
+  const photo = '/natalia-ai-avatar.jpg';
+  const launcher = document.createElement('button');
+  launcher.type = 'button';
+  launcher.id = 'natalia-launcher';
+  launcher.setAttribute('aria-haspopup', 'dialog');
+  launcher.setAttribute('aria-expanded', 'false');
+  launcher.innerHTML = '<span class="nat-avatar" aria-hidden="true">Н</span>' +
+    '<span>Написать Наталье</span>';
+  if (photo) {
+    const img = new Image();
+    img.alt = '';
+    img.width = img.height = 240;
+    img.decoding = 'async';
+    img.onload = () => {
+      launcher.firstElementChild.replaceChildren(img);
+      launcher.title = 'Написать Наталье · ИИ-аватар';
+      const avatar = document.querySelector('#nat-panel .nat-avatar');
+      if (avatar) avatar.replaceChildren(img.cloneNode());
+    };
+    img.src = photo;
+  }
+  document.body.appendChild(launcher);
+
+  // On the first screen keep the launcher within the photograph, off the route strip.
+  const hero = document.querySelector('[data-hero-carousel]');
+  if (hero) {
+    new ResizeObserver(() => {
+      const end = hero.getBoundingClientRect().bottom + window.scrollY;
+      launcher.style.setProperty('--photo-end', Math.round(end) + 'px');
+    }).observe(hero);
+    new IntersectionObserver(([entry]) => {
+      launcher.classList.toggle('nat-over-photo', entry.intersectionRatio > 0.5);
+    }, { threshold: [0, 0.5] }).observe(hero);
+  }
+
+  // Keep clear of variable-height cookie banners, including during removal.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', positionLauncher, { once: true });
+  } else {
+    positionLauncher();
+  }
+  function positionLauncher() {
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    const observer = new ResizeObserver(() => {
+      launcher.style.setProperty('--banner', banner.offsetHeight + 'px');
+      if (!banner.isConnected) observer.disconnect();
+    });
+    observer.observe(banner);
+  }
+
+  let open;
+  launcher.addEventListener('click', async () => {
+    if (launcher.getAttribute('aria-busy') === 'true') return;
+    launcher.setAttribute('aria-busy', 'true');
+    try {
+      if (!open) {
+        const { createWidget } = await import('/natalia-widget.js');
+        open = createWidget(launcher);
+      }
+      launcher.lastElementChild.textContent = 'Написать Наталье';
+      open();
+    } catch {
+      launcher.lastElementChild.textContent = 'Не загрузилось. Повторить';
+    } finally {
+      launcher.removeAttribute('aria-busy');
+    }
+  });
 }
 
 // ===== CALCULATOR: Build Telegram link with form data =====
