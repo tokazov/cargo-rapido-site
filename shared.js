@@ -135,12 +135,16 @@ function initNataliaWidget() {
   }
 
   let open;
-  launcher.addEventListener('click', async () => {
+  let requested = false;
+  const atStart = () => !location.hash && window.scrollY === 0 && document.activeElement === document.body;
+  async function showWidget() {
     if (launcher.getAttribute('aria-busy') === 'true') return;
     launcher.setAttribute('aria-busy', 'true');
     try {
       if (!open) {
         const { createWidget } = await import('/natalia-widget.js');
+        // A slow download must not interrupt a visitor who has moved on to the form.
+        if (!requested && !atStart()) return;
         open = createWidget(launcher);
       }
       launcher.lastElementChild.textContent = 'Написать Наталье';
@@ -150,7 +154,14 @@ function initNataliaWidget() {
     } finally {
       launcher.removeAttribute('aria-busy');
     }
+  }
+  launcher.addEventListener('click', () => {
+    requested = true;
+    showWidget();
   });
+
+  // Run once as soon as the homepage DOM is ready, without waiting for the slideshow or images.
+  if (hero && atStart()) showWidget();
 }
 
 // ===== CALCULATOR: Build Telegram link with form data =====
