@@ -98,7 +98,7 @@ function initNataliaWidget() {
     img.decoding = 'async';
     img.onload = () => {
       launcher.firstElementChild.replaceChildren(img);
-      launcher.title = 'Написать Наталье · ИИ-аватар';
+      launcher.title = 'Написать Наталье';
       const avatar = document.querySelector('#nat-panel .nat-avatar');
       if (avatar) avatar.replaceChildren(img.cloneNode());
     };
@@ -142,7 +142,7 @@ function initNataliaWidget() {
     launcher.setAttribute('aria-busy', 'true');
     try {
       if (!open) {
-        const { createWidget } = await import('/natalia-widget.js');
+        const { createWidget } = await import('/natalia-widget.js?v=2');
         // A slow download must not interrupt a visitor who has moved on to the form.
         if (!requested && !atStart()) return;
         open = createWidget(launcher);

@@ -1586,25 +1586,7 @@ html:has(#nat-panel[open]) { overflow: hidden; }
   font-weight: 650;
   box-shadow: 0 0 0 4px #ffffff1c, inset 0 0 0 1px #fff6;
 }
-#nat-panel .nat-profile { position: relative; flex: none; }
-#nat-avatar-label {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: -13px;
-  translate: -50% 0;
-  padding: 2px 5px;
-  color: #edf4ff;
-  background: #10225d;
-  border: 1px solid #ffffff42;
-  border-radius: 7px;
-  white-space: nowrap;
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-.nat-profile:has(img) #nat-avatar-label { display: block; }
-#nat-panel .nat-profile:has(img) { margin-top: -6px; margin-bottom: 6px; }
+#nat-panel .nat-profile { flex: none; }
 #nat-title {
   font-size: 22px;
   font-weight: 700;

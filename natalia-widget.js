@@ -89,12 +89,10 @@ export function createWidget(launcher) {
   panel.id = 'nat-panel';
   panel.className = 'ym-hide-content';
   panel.setAttribute('aria-labelledby', 'nat-title');
-  panel.setAttribute('aria-describedby', 'nat-hint nat-avatar-label');
+  panel.setAttribute('aria-describedby', 'nat-hint');
   panel.innerHTML = `
     <div class="nat-head">
-      <div class="nat-profile">
-        <span id="nat-avatar-label">ИИ-аватар</span>
-      </div>
+      <div class="nat-profile"></div>
       <div class="nat-name">
         <div id="nat-title">Написать Наталье</div>
         <p id="nat-hint">Ответит по телефону</p>
