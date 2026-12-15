@@ -3,6 +3,8 @@
 import os, re
 from pathlib import Path
 
+from sync_home_blog import sync_home_blog
+
 BASE = Path('/root/.openclaw/workspace/cargo-rapido-site')
 DATE = '2026-11-30'
 
@@ -580,6 +582,8 @@ if marker in content and NEW_CARDS not in content:
     print('✅ Blog index updated with 3 new cards')
 else:
     print('⚠️  Blog index marker not found or already updated')
+
+sync_home_blog(BASE)
 
 # --- Добавляем в sitemap.xml ---
 SITEMAP = BASE / 'sitemap.xml'

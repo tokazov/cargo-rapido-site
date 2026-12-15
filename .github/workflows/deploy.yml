@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build and test the latest blog cards
+        run: |
+          python3 -B sync_home_blog.py
+          python3 -B -m unittest discover -s .github/tests -v
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

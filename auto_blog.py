@@ -16,6 +16,8 @@ import urllib.parse
 from datetime import datetime, date
 from pathlib import Path
 
+from sync_home_blog import sync_home_blog
+
 # ─── CONFIG ───────────────────────────────────────────────────────────────────
 BASE = Path('/root/.openclaw/workspace/cargo-rapido-site')
 ANTHROPIC_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
@@ -480,7 +482,7 @@ def update_sitemap(slug: str):
 # ─── UPDATE BLOG INDEX ─────────────────────────────────────────────────────────
 def update_blog_index(title: str, description: str, slug: str, image: str = 'truck.jpg'):
     index_path = BASE / 'poleznaya-informaciya' / 'index.html'
-    index = index_path.read_text()
+    index = index_path.read_text(encoding='utf-8')
 
     # Формат карточки совпадает с существующими article.blog-card на сайте
     card = f'''    <article class="blog-card">
@@ -496,8 +498,11 @@ def update_blog_index(title: str, description: str, slug: str, image: str = 'tru
     </article>\n'''
 
     # Вставляем первой карточкой внутри blog-grid
-    index = index.replace('<div class="blog-grid">\n', '<div class="blog-grid">\n' + card)
-    index_path.write_text(index)
+    marker = '<div class="blog-grid">\n'
+    if index.count(marker) != 1:
+        raise ValueError('Missing or duplicated blog grid')
+    index_path.write_text(index.replace(marker, marker + card), encoding='utf-8')
+    sync_home_blog(BASE)
     print(f'  blog index updated')
 
 # ─── LINK VALIDATOR ───────────────────────────────────────────────────────────
