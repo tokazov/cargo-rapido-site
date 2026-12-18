@@ -123,7 +123,7 @@ FAVICON_META = '''  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 PAGE_META = {
     'index.html': {
         'title': 'Cargo Rapido — Грузоперевозки из Грузии в Россию и СНГ',
-        'desc': 'Надёжные грузоперевозки из Грузии в Россию, Казахстан, Беларусь и Европу. 10+ лет на рынке. Таможня, GPS, страховка. Получите расчёт за 5 минут!',
+        'desc': 'Надёжные грузоперевозки из Грузии в Россию, Казахстан, Беларусь и Европу. 10+ лет на рынке. Таможня, GPS, страховка по запросу. Получите расчёт за 5 минут!',
         'canonical': 'https://cargorapido.com/',
         'og_image': 'https://cargorapido.com/hero-main.jpg',
     },
@@ -147,19 +147,19 @@ PAGE_META = {
     },
     'perevozka-kommercheskih-gruzov/index.html': {
         'title': 'Перевозка коммерческих грузов из Грузии в Россию и СНГ',
-        'desc': 'Грузоперевозки Грузия–Россия, Казахстан, Беларусь. Паллеты, сборные грузы, FTL. GPS-трекинг, страховка, таможенный брокер. Узнайте цену!',
+        'desc': 'Грузоперевозки Грузия–Россия, Казахстан, Беларусь. Паллеты, сборные грузы, FTL. GPS-трекинг, таможенный брокер, страховка по запросу. Узнайте цену!',
         'canonical': 'https://cargorapido.com/perevozka-kommercheskih-gruzov/',
         'og_image': 'https://cargorapido.com/commercial-cargo.jpg',
     },
     'perevozka-lichnyh-veshchej/index.html': {
         'title': 'Перевозка личных вещей из Грузии в Россию и СНГ',
-        'desc': 'Перевезём ваши личные вещи из Грузии в Россию, Казахстан, Беларусь и Европу. Бережная упаковка, страховка, доставка от двери до двери.',
+        'desc': 'Перевезём ваши личные вещи из Грузии в Россию, Казахстан, Беларусь и Европу. Бережная упаковка, доставка от двери до двери, страховка по запросу.',
         'canonical': 'https://cargorapido.com/perevozka-lichnyh-veshchej/',
         'og_image': 'https://cargorapido.com/blog-personal.jpg',
     },
     'dostavka-v-evropu/index.html': {
         'title': 'Доставка грузов в Европу из Грузии — Cargo Rapido',
-        'desc': 'Авиа и автодоставка из Грузии в Германию, Польшу, Италию и другие страны ЕС. Таможенное оформление, страховка. Получите расчёт сегодня!',
+        'desc': 'Авиа и автодоставка из Грузии в Германию, Польшу, Италию и другие страны ЕС. Таможенное оформление, страховка по запросу. Получите расчёт сегодня!',
         'canonical': 'https://cargorapido.com/dostavka-v-evropu/',
         'og_image': 'https://cargorapido.com/europe-delivery.jpg',
     },
@@ -177,7 +177,7 @@ PAGE_META = {
     },
     'perevozka-avtomobilya-na-avtovoze/index.html': {
         'title': 'Перевозка автомобиля на автовозе из Грузии | Cargo Rapido',
-        'desc': 'Безопасная перевозка автомобилей на автовозе из Грузии в Россию, СНГ и Европу. Страховка, GPS-трекинг. Рассчитайте стоимость за 5 минут!',
+        'desc': 'Безопасная перевозка автомобилей на автовозе из Грузии в Россию, СНГ и Европу. GPS-трекинг, страховка по запросу. Рассчитайте стоимость за 5 минут!',
         'canonical': 'https://cargorapido.com/perevozka-avtomobilya-na-avtovoze/',
         'og_image': 'https://cargorapido.com/car-transport.jpg',
     },
@@ -232,7 +232,7 @@ PAGE_META = {
     },
     'poleznaya-informaciya/post/bystraya-i-bezopasnaya-dostavka-lichnyh-veshchej-iz-gruzii-v-evropu-i-po-miru/index.html': {
         'title': 'Доставка личных вещей из Грузии в Европу и по всему миру',
-        'desc': 'Международная доставка личных вещей из Грузии в Европу и страны мира. Авиа и автомаршруты, страховка, упаковка. Cargo Rapido — с 2014 года.',
+        'desc': 'Международная доставка личных вещей из Грузии в Европу и страны мира. Авиа и автомаршруты, упаковка, страховка по запросу. Cargo Rapido — с 2014 года.',
         'canonical': 'https://cargorapido.com/poleznaya-informaciya/post/bystraya-i-bezopasnaya-dostavka-lichnyh-veshchej-iz-gruzii-v-evropu-i-po-miru/',
         'og_image': 'https://cargorapido.com/blog-europe.jpg',
     },
@@ -1431,7 +1431,7 @@ def block7_faq():
         <span class="faq-icon">+</span>
       </button>
       <div class="faq-a">
-        <p>Да, мы предлагаем страхование груза. Вы можете застраховать груз на объявленную стоимость за дополнительную плату. При наличии страховки в случае повреждения или утраты груза вы получите полную компенсацию.</p>
+        <p>Груз можно застраховать по запросу за дополнительную плату. Условия и стоимость согласуем до отправки. Страховые случаи, размер и порядок выплаты определяются условиями полиса.</p>
       </div>
     </div>
     <div class="faq-item">
