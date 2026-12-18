@@ -122,7 +122,7 @@
         <!-- Success state -->
         <div class="cr-success" id="${formId}-success" style="display:none">
           <div class="cr-success-icon">✅</div>
-          <h3>Заявка отправлена!</h3>
+          <h3 tabindex="-1">Заявка отправлена!</h3>
           <p>Менеджер свяжется с вами в течение <strong>15 минут</strong>.</p>
           <p style="margin-top:6px;color:#888;font-size:13px">Пн–Сб 10:00–17:00. Вне рабочего времени — ответим утром.</p>
           ${directLinks()}
@@ -135,6 +135,33 @@
           ${directLinks()}
         </div>
       </form>`;
+  }
+
+  // After the tall form collapses, the previous scroll position can hide the receipt.
+  function showConfirmation(panel) {
+    const prompt = panel.closest('.cr-form-wrapper')?.querySelector('.cr-form-title');
+    if (prompt) prompt.hidden = true;
+    panel.style.display = 'block';
+    requestAnimationFrame(() => {
+      if (!panel.isConnected) return;
+      const title = panel.querySelector('h3');
+      title.focus({ preventScroll: true });
+      const top = (document.querySelector('body > header')?.getBoundingClientRect().bottom || 0) + 12;
+      let bottom = window.innerHeight;
+      for (const el of document.querySelectorAll('#cookie-banner, #natalia-launcher')) {
+        if (el.getClientRects().length) bottom = Math.min(bottom, el.getBoundingClientRect().top);
+      }
+      const start = title.getBoundingClientRect().top;
+      const end = panel.querySelector('p:last-of-type').getBoundingClientRect().bottom;
+      if (start >= top && end <= bottom - 12) return;
+      const space = bottom - top - 12;
+      // Keep the section heading intact when there is room for the entire message.
+      const label = panel.closest('section')?.querySelector('.sec-tag');
+      const first = label?.getBoundingClientRect().top ?? panel.getBoundingClientRect().top;
+      const offset = end - first <= space ? first - top :
+        start - top - Math.max(0, (space - (end - start)) / 2);
+      window.scrollBy({ top: offset, behavior: 'instant' });
+    });
   }
 
   function initPhoneMask(input) {
@@ -276,7 +303,7 @@
           form.querySelector('.cr-form-grid').style.display = 'none';
           form.querySelector('.cr-form-actions').style.display = 'none';
           form.querySelector('.cr-direct-links').style.display = 'none';
-          document.getElementById(`${formId}-success`).style.display = 'block';
+          showConfirmation(document.getElementById(`${formId}-success`));
         } else if (resp.status === 429) {
           // Rate limit
           if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Отправить заявку'; }
