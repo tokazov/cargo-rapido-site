@@ -34,47 +34,50 @@ def git_commit(msg):
 # BLOCK 1: sitemap.xml and robots.txt
 # ============================================================
 
+def validate_sitemap(root):
+    from pathlib import Path
+    import xml.etree.ElementTree as ET
+
+    root = Path(root)
+    ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    doc = ET.parse(root / 'sitemap.xml').getroot()
+    if doc.tag != ns + 'urlset':
+        raise ValueError('Invalid sitemap root')
+    origin = 'https://cargorapido.com/'
+    urls = set()
+    for entry in doc:
+        loc = entry.findall(ns + 'loc')
+        if entry.tag != ns + 'url' or len(loc) != 1:
+            raise ValueError('Expected one loc per URL')
+        url = loc[0].text or ''
+        if url in urls or not url.startswith(origin):
+            raise ValueError('Duplicate or foreign URL: ' + url)
+        path = url[len(origin):]
+        if path and not re.fullmatch(r'(?:[a-z0-9_-]+/)+', path):
+            raise ValueError('Unexpected URL path: ' + url)
+        if path.startswith('dashboard/') or not (root / path / 'index.html').is_file():
+            raise ValueError('Missing or private page: ' + url)
+        urls.add(url)
+    if origin not in urls:
+        raise ValueError('Missing homepage')
+    return urls
+
+
 def block1_sitemap_robots():
     print('\n=== BLOCK 1: sitemap.xml + robots.txt ===')
     
-    sitemap = '''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cargorapido.com/</loc><lastmod>2026-05-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://cargorapido.com/about/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/nashi-uslugi/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/perevozka-kommercheskih-gruzov/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://cargorapido.com/perevozka-lichnyh-veshchej/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://cargorapido.com/dostavka-v-evropu/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/dostavka-posylok-pisem-i-dokumentov-po-vsemu-miru/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/perevozka-gruzov-pod-termorezhimom/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/perevozka-avtomobilya-na-avtovoze/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/perevozka-avtomobilya-na-evakuatore/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/skladskie-uslugi/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/brokerskie-uslugi/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/</loc><lastmod>2026-05-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/aviadostavka-iz-gruzii-v-rossiyu/</loc><lastmod>2025-03-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/perevozka-lichnyh-veshchej-iz-gruzii-v-rossiyu-v-usloviyah-sankcij/</loc><lastmod>2025-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/perevozka-sbornyh-gruzov/</loc><lastmod>2024-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/kak-bystro-i-bezopasno-otpravit-svoi-veshchi-iz-gruzii-v-rossiyu-strany-sng/</loc><lastmod>2024-10-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/bystraya-i-bezopasnaya-dostavka-lichnyh-veshchej-iz-gruzii-v-evropu-i-po-miru/</loc><lastmod>2024-10-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/pereezd-i-perevozka-veshchej-v-turciyu/</loc><lastmod>2023-04-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/poleznaya-informaciya/post/kak-perevezti-lichnye-veshchi-v-gruziyu-iz-rossii/</loc><lastmod>2023-01-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/kontakty/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cargorapido.com/otzyvy/</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://cargorapido.com/politika-konfidencialnosti/</loc><lastmod>2026-05-26</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://cargorapido.com/usloviya-okazaniya-uslug/</loc><lastmod>2026-05-26</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://cargorapido.com/soglasie-na-obrabotku/</loc><lastmod>2026-05-26</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-</urlset>'''
-    
+    # sitemap.xml is maintained in Git and extended by the blog publishers.
+    # Do not replace its articles and service pages with a fixed seed list.
+    validate_sitemap(BASE)
+
     robots = '''User-agent: *
 Allow: /
 Disallow: /*?*
 Disallow: /404
 Sitemap: https://cargorapido.com/sitemap.xml'''
     
-    write_file(os.path.join(BASE, 'sitemap.xml'), sitemap)
     write_file(os.path.join(BASE, 'robots.txt'), robots)
-    git_commit('Block 1: Update sitemap.xml (25 URLs) and robots.txt')
+    git_commit('Block 1: Validate sitemap.xml and update robots.txt')
 
 # ============================================================
 # BLOCK 2: META tags on all pages
