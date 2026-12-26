@@ -251,6 +251,7 @@
       if (honeypot && honeypot.value.trim() !== '') return;
 
       const btn = document.getElementById(`${formId}-btn`);
+      if (btn?.disabled) return;
 
       // Collect data
       const data = {
@@ -299,7 +300,8 @@
         const result = await resp.json();
 
         if (resp.ok && result.ok) {
-          // Success
+          // Only acknowledge a successful API response. No form data in analytics.
+          document.dispatchEvent(new CustomEvent('cargo:accepted',{detail:{service:document.querySelector('.cr-path')?.dataset.kind||'general'}}));
           form.querySelector('.cr-form-grid').style.display = 'none';
           form.querySelector('.cr-form-actions').style.display = 'none';
           form.querySelector('.cr-direct-links').style.display = 'none';
@@ -329,3 +331,22 @@
     });
   });
 })();
+
+// Use the existing order form. Preserve anything already entered by the visitor.
+document.addEventListener('click',function(event){
+  const action=event.target.closest('.cr-path a[href="#form-section"]');
+  if(!action)return;
+  const form=document.querySelector('#form-section [data-cr-form]');
+  const mode=action.closest('.cr-path').dataset.kind;
+  const kind=form?.querySelector('[name=cargo_type]');
+  const comment=form?.querySelector('[name=comment]');
+  const preset={
+    trade:['Коммерческий груз','Количество паллет, размеры, объём, дата отгрузки'],
+    car:['Автомобиль','Марка и модель, на ходу или нет, дата погрузки'],
+    parcel:['Посылка / документы','Содержимое, размеры каждой коробки в см, дата сдачи'],
+    custom:['','Товар, стоимость партии и нужная помощь с документами']
+  }[mode];
+  if(!preset)return;
+  if(kind&&!kind.value)kind.value=preset[0];
+  if(comment)comment.placeholder=preset[1];
+});

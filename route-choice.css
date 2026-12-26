@@ -1,0 +1,13 @@
+.cr-choices,.cr-path{box-sizing:border-box;font-family:inherit;color:#121b57;line-height:1.5}
+.cr-choices{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+.cr-choices strong{flex:1 0 100%;font-size:15px}
+.cr-choices a{padding:10px 13px;border:1px solid #bbc4ed;background:#fff;border-radius:9px;color:#1a237e;text-decoration:none;font-size:14px;font-weight:750}
+.cr-choices a:hover,.cr-choices a:focus-visible{border-color:#1a237e;background:#eef1ff}
+.cr-path{max-width:1110px;width:calc(100% - 32px);margin:28px auto;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,29%);gap:24px;background:#f1f4ff;border-left:4px solid #ff7000;border-radius:14px;align-items:center}
+.cr-path h2{font-size:clamp(21px,2.2vw,30px);letter-spacing:-.035em;line-height:1.2;margin:0 0 10px;color:#101961}
+.cr-path p{margin:0;color:#374363;font-size:16px;line-height:1.55}
+.cr-path a{font-size:15px;color:#1a237e;display:block;text-align:center;font-weight:700}
+.cr-path .cr-continue{background:#172278;color:white;text-decoration:none;padding:14px;border-radius:10px}
+.cr-path a+a{margin-top:12px}
+#form-section,#form{scroll-margin-top:92px}
+@media(max-width:740px){.cr-path{grid-template-columns:1fr;gap:18px}.cr-choices a{padding:11px 10px}.cr-path .cr-continue{font-size:16px}}

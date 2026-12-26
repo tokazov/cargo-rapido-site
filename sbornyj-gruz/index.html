@@ -191,6 +191,7 @@
       .sbr-cta-btns { flex-direction: column; align-items: center; }
     }
   </style>
+<link rel="stylesheet" href="/route-choice.css">
 </head>
 <body>
 
@@ -290,6 +291,10 @@
       <a href="#form" class="sbr-btn-main" style="width:100%;justify-content:center;margin-top:20px">Получить расчёт</a>
     </div>
   </div>
+</section>
+<section class="cr-path" data-kind="group">
+  <div><h2>Нужна машина под всю партию?</h2><p>Если товар нельзя объединять с другими грузами или отгрузка привязана к дате, запросите расчёт отдельной машины. Для сборной отправки укажите общий вес и объём.</p></div>
+  <div><a class="cr-continue" href="#form">Рассчитать сборный груз</a><a href="/perevozka-kommercheskih-gruzov/">Отдельная машина для бизнеса</a></div>
 </section>
 
 <!-- HOW IT WORKS -->
@@ -537,17 +542,14 @@
           <label>Комментарий</label>
           <textarea id="sbr-comment" rows="2" placeholder="Особенности, желаемые даты..."></textarea>
         </div>
-        <button type="submit" class="f-submit">Получить расчёт →</button>
+        <button type="submit" class="f-submit">Продолжить в Telegram →</button>
         <p class="f-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
       </form>
-      <div id="sbr-success" style="display:none;text-align:center;padding:20px 0">
-        <div style="font-size:48px;margin-bottom:12px">✅</div>
-        <h3 style="color:#0d1257;margin-bottom:8px">Заявка принята!</h3>
-        <p style="color:#6b7280;margin-bottom:20px">Менеджер свяжется с вами в течение 5 минут.</p>
-        <div style="display:flex;gap:10px;justify-content:center">
-          <a href="https://t.me/CARGORAPIDO" target="_blank" class="cta-btn-tg" style="padding:10px 20px;font-size:14px">Telegram</a>
-          <a href="https://wa.me/995568644615" target="_blank" class="cta-btn-wa" style="padding:10px 20px;font-size:14px">WhatsApp</a>
-        </div>
+      <div id="sbr-success" hidden role="status" style="padding:20px 0">
+        <h3 style="color:#0d1257;margin-bottom:8px">Осталось отправить сообщение</h3>
+        <p>Проверьте текст в Telegram и нажмите «Отправить». Если приложение не открылось, скопируйте текст ниже и вставьте в чат.</p>
+        <textarea aria-label="Текст заявки" readonly id="sbr-draft" rows="7" style="width:100%;font-size:16px"></textarea>
+        <a href="https://t.me/CARGORAPIDO" target="_blank" rel="noopener" class="cta-btn-tg">Открыть чат</a>
       </div>
     </div>
   </div>
@@ -674,13 +676,10 @@ function submitSborForm(e) {
     + (comment ? '💬 ' + comment + '\n' : '')
     + '\n🌐 cargorapido.com/sbornyj-gruz/';
 
-  window.open('https://t.me/CARGORAPIDO?text=' + encodeURIComponent(msg), '_blank');
-
-  document.getElementById('sbrForm').style.display = 'none';
-  document.getElementById('sbr-success').style.display = 'block';
-
-  if(typeof gtag !== 'undefined') gtag('event', 'sbr_form_submit', { event_category: 'lead', event_label: to });
-  if(typeof ym !== 'undefined') ym(90606836, 'reachGoal', 'sbr_form_submit');
+  document.getElementById('sbr-draft').value = msg;
+  document.getElementById('sbr-success').hidden = false;
+  window.open('https://t.me/CARGORAPIDO?text=' + encodeURIComponent(msg), '_blank','noopener,noreferrer');
+  document.dispatchEvent(new CustomEvent('cargo:telegram-draft'));
 }
 </script>
 <script src="/shared.js"></script>
